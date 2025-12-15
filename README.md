@@ -43,7 +43,7 @@ Chucker omogoča hiter in pregleden vpogled v te podatke brez uporabe zunanjih o
 ### Časovna zahtevnost
 Chucker deluje kot OkHttp interceptor, zato se vsaka HTTP/HTTPS zahteva obdela med pošiljanjem in prejemom podatkov. Dodaten čas obdelave je majhen in je v praksi zanemarljiv v primerjavi z omrežno zakasnitvijo same zahteve.
 ### Prostorska zahtevnost
-Chucker shranjuje prestrežene HTTP zahteve in odgovore lokalno na napravi. Torej je prostorska zahtevnost odvisna od števila in velikosti restreženih klicev (praviloma okoli 10-20MB)
+Chucker shranjuje prestrežene HTTP zahteve in odgovore lokalno na napravi. Torej je prostorska zahtevnost odvisna od števila in velikosti klicev (praviloma okoli 10-20MB)
 
 ---
 
