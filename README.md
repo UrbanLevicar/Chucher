@@ -26,7 +26,7 @@ Chucker omogoča hiter in pregleden vpogled v te podatke brez uporabe zunanjih o
 
 ## 3. Kako Chucker deluje?
 * Integrira se v aplikacijo kot **OkHttp interceptor**.
-* Prestrezene zahteve shrani lokalno.
+* Prestrežene zahteve shrani lokalno.
 * Uporabniku ponudi grafični vmesnik za pregled omrežnih klicev.
 * Deluje samodejno ob vsakem HTTP klicu.
 
@@ -37,29 +37,45 @@ Chucker omogoča hiter in pregleden vpogled v te podatke brez uporabe zunanjih o
 * Prosta uporaba: dovoljena uporaba za osebne, izobraževalne in komercialne projekte
 * Odprta koda: izvorno kodo je dovoljeno pregledovati, spreminjati in prilagajati
 
+---
+
 ## 5. Časovna in prostorska zahtevnost
 ### Časovna zahtevnost
 Chucker deluje kot OkHttp interceptor, zato se vsaka HTTP/HTTPS zahteva obdela med pošiljanjem in prejemom podatkov. Dodaten čas obdelave je majhen in je v praksi zanemarljiv v primerjavi z omrežno zakasnitvijo same zahteve.
 ### Prostorska zahtevnost
 Chucker shranjuje prestrežene HTTP zahteve in odgovore lokalno na napravi. Torej je prostorska zahtevnost odvisna od števila in velikosti restreženih klicev (praviloma okoli 10-20MB)
 
+---
+
 ## 6. Ocenitev števila uporabnikov
 <img width="608" height="43" alt="image" src="https://github.com/user-attachments/assets/5482ba62-431f-432c-a848-8a967b6bd136" />
 
 Natančno število uporabnikov ni javno dostopno, zato sem to ocenil s pomočjo podatkov iz GitHuba, kar je vidno na zgornji sliki. Tako sem število uporabnikov ocenil na 10 do 25 tisoč uporabnikov.
 
+---
+
 ## 7. Vzdrževanje
 Knjižnjica je aktivno vzdrževana, saj je bil zadnji commit nekaj dni nazaj, zadnja izdaja pa novembra 2025. So pa tudi ne dolgo nazaj prešli na načrtovalski vzorec graditelja (builder pattern). Imajo pa tudi aktivno skupnost, ki sodeluje pri projektu.
 
+---
+
 ## 8. Primerjava z drugimi knjižnicami
-| Kriterij                      | Chucker    | OkHttp Logging | Stetho  | Flipper |
-| ----------------------------- | ---------- | -------------- | ------- | ------- |
-| Enostavna integracija         | Da         | Da             | Ne      | Ne      |
-| Preglednost HTTP klicev       | Zelo dobra | Slaba          | Srednja | Dobra   |
-| Uporaba brez računalnika      | Da         | Da             | Ne      | Ne      |
-| Primerno za demo/predstavitev | Da         | Ne             | Delno   | Delno   |
-| Primerno za študente          | Da         | Delno          | Delno   | Ne      |
-| Obremenitev aplikacije        | Nizka      | Zelo nizka     | Srednja | Visoka  |
+| Kriterij                      | Chucker    | OkHttp Logging | Flipper |
+| ----------------------------- | ---------- | -------------- | ------- |
+| Enostavna integracija         | Da         | Da             | Ne      |
+| Grafični UI v aplikaciji      | Da         | Ne             | Ne      |
+| Preglednost HTTP klicev       | Zelo dobra | Slaba          | Dobra   |
+| Uporaba brez računalnika      | Da         | Da             | Ne      |
+| Obremenitev aplikacije        | Nizka      | Zelo nizka     | Visoka  |
+### Prednosti
+* Ima grafični uporabniški vmesnik neposredno v aplikaciji.
+* Omogoča zelo pregleden prikaz HTTP klicev.
+* Ima nizko obremenitev aplikacije v debug načinu.
+
+### Slabosti
+* V primerjavi z OkHttp Logging Interceptorjem ima nekoliko večjo obremenitev aplikacije.
+* Manj naprednih funkcij kot Flipper, ki ponuja širši nabor debug orodij.
+---
 
 ## 9. Primer implementacije
 V **build.gradle.kts** je najprej treba dodati odvisnosti:
@@ -88,7 +104,7 @@ object RetrofitClient {
             .alwaysReadResponseBody(true) // Vedno prebere telo odgovora
             .build()
 
-        // OkHttp z Chuckerjem
+        // OkHttp s Chuckerjem
         val okHttpClient = OkHttpClient.Builder()
             .addInterceptor(chuckerInterceptor)  // CHUCKER
             .connectTimeout(30, TimeUnit.SECONDS)
@@ -110,10 +126,12 @@ binding.btnOpenChucker.setOnClickListener {
     startActivity(Chucker.getLaunchIntent(this))
 }
 ```
-<img width="493" height="1101" alt="image" src="https://github.com/user-attachments/assets/293d25f3-baa9-46dd-8b6e-28e61d8669f9" />
-<img width="495" height="1102" alt="image" src="https://github.com/user-attachments/assets/30486b21-c58d-44d4-aaf7-0337be119aa0" />
-<img width="493" height="1105" alt="image" src="https://github.com/user-attachments/assets/3aaef0a8-9336-4cd0-b572-5a4daea9b4b4" />
-<img width="493" height="1103" alt="image" src="https://github.com/user-attachments/assets/73ceb336-0635-4ae2-a210-f9cd15406a9f" />
+Spodaj pa lahko vidimo Chucker UI. Prikazan ima seznam vseh prestreženih zahtevkov. Če kliknemo na posamezen zahtevek pa lahko vidimo splošne podatke, telo zahtevka in telo odgovora.
+
+<img width="246" height="551" alt="image" src="https://github.com/user-attachments/assets/293d25f3-baa9-46dd-8b6e-28e61d8669f9" />
+<img width="246" height="551" alt="image" src="https://github.com/user-attachments/assets/30486b21-c58d-44d4-aaf7-0337be119aa0" />
+<img width="246" height="551" alt="image" src="https://github.com/user-attachments/assets/3aaef0a8-9336-4cd0-b572-5a4daea9b4b4" />
+<img width="246" height="551" alt="image" src="https://github.com/user-attachments/assets/73ceb336-0635-4ae2-a210-f9cd15406a9f" />
 
 
 
