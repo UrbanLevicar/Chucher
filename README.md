@@ -126,7 +126,7 @@ Spodaj pa lahko vidimo Chucker UI. Prikazan ima seznam vseh prestreženih zahtev
 <img width="246" height="551" alt="image" src="https://github.com/user-attachments/assets/3aaef0a8-9336-4cd0-b572-5a4daea9b4b4" />
 <img width="246" height="551" alt="image" src="https://github.com/user-attachments/assets/73ceb336-0635-4ae2-a210-f9cd15406a9f" />
 
-
+Link do projekta: https://github.com/RockSolidProject/AndroidApp
 
 
 
